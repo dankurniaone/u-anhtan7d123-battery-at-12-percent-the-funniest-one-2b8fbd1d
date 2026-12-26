@@ -1,28 +1,17 @@
 import os
 
-LINE = "Maya, that 12% was a lie. Your flashlight spent the last of me looking for my charger again."
-
+ENTRY = "I saved my last 12% for your ex's 'u up?' text, Dan, then died on purpose rather than watch you reply 'always.'"
 
 def main():
-    targets = []
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if env_dir:
-        targets.append(os.path.join(env_dir, "entry.txt"))
-    targets.append("/output/entry.txt")
-    targets.append(os.path.join(os.getcwd(), "output", "entry.txt"))
-
-    written = False
-    for path in targets:
-        try:
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(LINE)
-            written = True
-        except OSError:
+    for folder in (os.environ.get("MAKEFUN_OUTPUT_DIR"), "/output", "output"):
+        if not folder:
             continue
-    if not written:
-        raise SystemExit("could not write entry.txt")
-
+        try:
+            os.makedirs(folder, exist_ok=True)
+            with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as f:
+                f.write(ENTRY + "\n")
+        except OSError:
+            pass
 
 if __name__ == "__main__":
     main()
